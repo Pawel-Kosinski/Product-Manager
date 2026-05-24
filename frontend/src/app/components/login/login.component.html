@@ -1,0 +1,52 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h1>Product Manager</h1>
+    <p class="subtitle">{{ mode === 'login' ? 'Zaloguj się, aby kontynuować' : 'Utwórz nowe konto' }}</p>
+
+    <form (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="username">Login</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username"
+               placeholder="Wpisz login"
+               [class.input-error]="fieldErrors.username" />
+        @if (fieldErrors.username) {
+          <small class="field-error">{{ fieldErrors.username }}</small>
+        } @else if (mode === 'register') {
+          <small class="hint-inline">{{ USERNAME_MIN }}–{{ USERNAME_MAX }} znaków, dozwolone: litery, cyfry, _ . -</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Hasło</label>
+        <input id="password" type="password" [(ngModel)]="password" name="password"
+               placeholder="Wpisz hasło"
+               [class.input-error]="fieldErrors.password" />
+        @if (fieldErrors.password) {
+          <small class="field-error">{{ fieldErrors.password }}</small>
+        } @else if (mode === 'register') {
+          <small class="hint-inline">Minimum {{ PASSWORD_MIN }} znaków</small>
+        }
+      </div>
+
+      @if (error) {
+        <div class="error-msg">{{ error }}</div>
+      }
+      @if (success) {
+        <div class="success-msg">{{ success }}</div>
+      }
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? '...' : (mode === 'login' ? 'Zaloguj się' : 'Zarejestruj się') }}
+      </button>
+    </form>
+
+    <p class="switch">
+      {{ mode === 'login' ? 'Nie masz konta?' : 'Masz już konto?' }}
+      <a (click)="switchMode()">{{ mode === 'login' ? 'Zarejestruj się' : 'Zaloguj się' }}</a>
+    </p>
+
+    @if (mode === 'login') {
+      <p class="hint">Domyślne konto: <strong>admin</strong> / <strong>admin12345</strong></p>
+    }
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="page">
+  <header>
+    <h1>Product Manager</h1>
+    <div class="header-actions">
+      <button class="btn-primary" (click)="toggleForm()">
+        {{ showForm ? '✕ Anuluj' : '+ Dodaj produkt' }}
+      </button>
+      <button class="btn-logout" (click)="logout()">Wyloguj</button>
+    </div>
+  </header>
+
+  @if (globalError) {
+    <div class="msg error">{{ globalError }}</div>
+  }
+  @if (globalSuccess) {
+    <div class="msg success">{{ globalSuccess }}</div>
+  }
+
+  @if (showForm) {
+    <div class="form-card">
+      <h2>Nowy produkt</h2>
+      <form (ngSubmit)="onAdd()" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nazwa *</label>
+            <input type="text" [(ngModel)]="formData.name" name="name"
+                   placeholder="np. Laptop Dell"
+                   [class.input-error]="fieldErrors.name" />
+            @if (fieldErrors.name) {
+              <small class="field-error">{{ fieldErrors.name }}</small>
+            }
+          </div>
+          <div class="form-group">
+            <label>Cena (PLN) *</label>
+            <input type="text" inputmode="decimal" [(ngModel)]="formData.priceText" name="price"
+                   placeholder="np. 2999.99"
+                   [class.input-error]="fieldErrors.price" />
+            @if (fieldErrors.price) {
+              <small class="field-error">{{ fieldErrors.price }}</small>
+            }
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Opis *</label>
+          <input type="text" [(ngModel)]="formData.description" name="description"
+                 placeholder="Krótki opis produktu"
+                 [class.input-error]="fieldErrors.description" />
+          @if (fieldErrors.description) {
+            <small class="field-error">{{ fieldErrors.description }}</small>
+          }
+        </div>
+        @if (formError) {
+          <div class="msg error">{{ formError }}</div>
+        }
+        <button type="submit" class="btn-primary" [disabled]="formLoading">
+          {{ formLoading ? 'Zapisywanie...' : 'Zapisz produkt' }}
+        </button>
+      </form>
+    </div>
+  }
+
+  @if (products.length === 0 && !globalError) {
+    <div class="empty-state">
+      <p>Brak produktów. Dodaj pierwszy!</p>
+    </div>
+  }
+
+  @if (products.length > 0) {
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <div class="product-card">
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="description">{{ product.description || '—' }}</p>
+            <span class="price">{{ product.price | number:'1.2-2' }} PLN</span>
+          </div>
+          <button class="btn-delete" (click)="onDelete(product.id!)">Usuń</button>
+        </div>
+      }
+    </div>
+  }
+</div>

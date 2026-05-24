@@ -1,0 +1,84 @@
+### Maven / Build ###
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+### Spring Boot ###
+*.original
+.spring-boot-devtools.properties
+
+### Logi i crash dumpy JVM ###
+*.log
+logs/
+hs_err_pid*.log
+replay_pid*.log
+
+### Pliki konfiguracyjne ze zmiennymi środowiska (sekrety) ###
+.env
+.env.*
+*.local
+application-local.properties
+application-local.yml
+application-local.yaml
+*.key
+*.pem
+*.p12
+*.jks
+
+### Raporty pokrycia testów ###
+/coverage
+.coverage
+jacoco.exec
+/site/jacoco/
+
+### IDE: IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### IDE: Eclipse / STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+### IDE: NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### IDE: VS Code ###
+.vscode/
+
+### Asystenci AI / metadane lokalne ###
+.claude/
+.aider*
+.cursor/
+
+### Pliki systemowe ###
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+### Tymczasowe / backupy ###
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.tmp
+
+### Wygenerowane pliki pomocnicze Springa ###
+HELP.md
